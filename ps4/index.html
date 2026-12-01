@@ -42,6 +42,18 @@ body{background:#060d19;background-image:radial-gradient(ellipse at 50% 18%,#163
 @keyframes atari-logo-glow{0%,100%{filter:drop-shadow(0 0 4px #058bff)}50%{filter:drop-shadow(0 0 13px #35d4ff)}}
 @media(max-width:720px){#atari-all-version-logo{width:48px!important;height:48px!important;right:7px!important;top:7px!important}}
 </style>
+<style id="atari-legacy-layout-fix">
+.shell{width:100%;max-width:920px}
+.emblem{display:block;text-align:center}
+.atari-main-logo{display:block;width:144px;height:144px;margin:6px auto}
+.lines{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 37%,transparent 95%)}
+.meta{display:table;width:100%;table-layout:fixed}
+.meta .left,.meta .right{display:table-cell;width:50%;vertical-align:middle}
+.halo:before{-webkit-animation:spin 35s linear infinite}
+.halo:after{-webkit-animation:spin 5s linear infinite}
+@-webkit-keyframes spin{to{-webkit-transform:rotate(360deg)}}
+@media(max-width:480px){.brand{font-size:30px;letter-spacing:0}.shell{padding-left:12px;padding-right:12px}.meta{padding-left:4px;padding-right:4px}.meta b{font-size:13px;word-wrap:break-word}}
+</style>
 </head>
 <body>
 <img id="atari-all-version-logo" src="assets/atari-logo-transparent.png" alt="ATARI SHERWAN logo">

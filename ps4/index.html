@@ -3,59 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050711">
-<meta name="description" content="ATARI SHERWAN PS4 firmware navigation and host dashboard">
+<meta name="theme-color" content="#07152b">
+<meta name="description" content="ATARI SHERWAN PS4 host — firmware navigation and compatibility information.">
 <title>ATARI SHERWAN | PS4 Host</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;background:#04050b;color:white}body{background:#050b19;background-image:linear-gradient(135deg,rgba(0,0,0,.92),rgba(0,10,35,.84)),url('pstation.png');background-position:center;background-size:cover;background-attachment:fixed;min-height:100vh}main{width:94%;max-width:1020px;margin:0 auto;text-align:center;padding:28px 12px 45px}.logo{width:110px;height:110px;object-fit:contain;display:block;margin:0 auto 10px}h1{font-size:40px;margin:4px 0 7px;text-shadow:0 2px 18px #0965c9;letter-spacing:1px}.subtitle{color:#8cbdfb;font-size:15px;margin:0 0 35px}.headline{color:#ffe45d;font-size:30px;font-weight:bold;margin:22px 0}.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:850px;margin:0 auto}.btn{background:linear-gradient(#1664bd,#063978);border:1px solid #58b4ff;color:white;text-decoration:none;min-width:175px;padding:17px 20px;border-radius:8px;font-size:18px;font-weight:bold;box-shadow:0 5px 18px #0009;cursor:pointer;transition:transform .15s,background .15s}.btn:hover,.btn:focus{background:#1778d5;transform:translateY(-2px)}.unavailable{opacity:.48;cursor:not-allowed;background:#202b3a;border-color:#526276;box-shadow:none}.btn[aria-current="page"]{border-color:#ffe45d;box-shadow:0 0 0 2px #ffe45d}.btn.gold{background:linear-gradient(#c9a642,#836018);border-color:#ffe083;color:#fff}.btn.restore{background:linear-gradient(#424852,#191d28);border-color:#848d9c}.panel{margin:32px auto 0;max-width:850px;border-top:1px solid #38608a;padding:20px 8px 0;color:#b9c9df;font-size:14px}.small{font-size:12px;color:#849bb6;margin-top:18px}.hidden{display:none}.version{color:#ffe45d;font-weight:bold}.footer{margin-top:45px;color:#8293aa;font-size:12px}@media(max-width:560px){h1{font-size:28px}.headline{font-size:23px}main{padding-top:22px}.logo{width:88px;height:88px}.buttons{gap:10px}.btn{width:100%;min-width:0;padding:14px}.subtitle{margin-bottom:24px}}
-a:focus,button:focus{outline:3px solid #ffe45d;outline-offset:3px}.btn:active{transform:none}@media(prefers-reduced-motion:reduce){.btn{transition:none}}@media(max-width:560px){body{background-attachment:scroll}}</style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:#eff7ff;font:16px Arial,Helvetica,sans-serif;background:#050b18;background-image:linear-gradient(135deg,rgba(3,8,21,.96),rgba(7,25,54,.88)),url('pstation.png');background-position:center;background-size:cover;background-attachment:fixed}
+a{color:inherit}
+.topline{height:4px;background:#21b9ff}
+.wrap{width:94%;max-width:1060px;margin:auto}
+header{padding:20px 0;border-bottom:1px solid #244565}
+header .wrap{display:table}
+.identity,.nav{display:table-cell;vertical-align:middle}
+.identity{font-size:19px;font-weight:bold;letter-spacing:2px}
+.identity img{width:52px;height:52px;object-fit:contain;vertical-align:middle;margin-right:12px}
+.nav{text-align:right}
+.nav a{font-size:13px;text-decoration:none;margin-left:20px;color:#c8def6}
+.nav a:hover,.nav a:focus{color:#ffe08b}
+.hero{text-align:center;padding:44px 12px 28px}
+.hero-logo{width:130px;height:130px;object-fit:contain;filter:drop-shadow(0 0 15px rgba(31,161,255,.3))}
+.eyebrow{color:#77caff;font-size:13px;letter-spacing:3px;font-weight:bold;margin:16px 0}
+h1{font-size:46px;line-height:1.1;letter-spacing:2px;margin:12px 0;text-shadow:0 4px 24px #007dff66}
+.lead{color:#c1d5ed;line-height:1.6;max-width:650px;margin:12px auto 24px}
+.status{display:inline-block;padding:10px 18px;border:1px solid #31577d;border-radius:22px;background:#0b1d37;color:#b8e2ff;font-size:13px}
+.section{padding:25px 0 28px}
+.section h2{text-align:center;font-size:27px;margin:0 0 10px}
+.section-intro{text-align:center;color:#a8c0d9;font-size:14px;line-height:1.6;margin:0 auto 25px;max-width:720px}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.tile{width:230px;min-height:112px;text-decoration:none;text-align:left;display:block;padding:19px;border:1px solid #315c86;border-radius:12px;background:#0c2343;box-shadow:0 8px 22px #0006;transition:background .15s,transform .15s}
+.tile:hover,.tile:focus{background:#134074;transform:translateY(-2px);border-color:#72c8ff}
+.tile strong{display:block;font-size:21px;margin-bottom:10px;color:#fff}
+.tile small{color:#a8c5e2;font-size:12px;line-height:1.4}
+.tile.featured{border-color:#b9923e;background:#382c16}
+.tile.featured:hover{background:#59441c}
+.tile.disabled{opacity:.48;cursor:default;background:#172033;border-color:#3d4b5d;box-shadow:none}
+.tile.disabled:hover{transform:none}
+.panel{background:#091a31;border:1px solid #284969;border-radius:16px;padding:26px 16px;margin:24px auto}
+.note{color:#b4c7df;font-size:13px;line-height:1.7;text-align:center}
+.actions{text-align:center;margin:25px 0}
+button{font:inherit;cursor:pointer;border:1px solid #587d9e;background:#192c45;color:white;padding:13px 23px;border-radius:9px}
+button:hover,button:focus{background:#29466b}
+button:focus,a:focus{outline:2px solid #ffdc7a;outline-offset:3px}
+#notice{min-height:20px;color:#8fd4ff}
+footer{text-align:center;padding:28px 10px 42px;border-top:1px solid #233d59;color:#849fbd;font-size:12px}
+@media(max-width:720px){header .wrap{display:block;text-align:center}.identity,.nav{display:block}.nav{margin-top:20px;text-align:center}.nav a{margin:0 9px}.hero{padding-top:28px}.hero-logo{width:102px;height:102px}h1{font-size:31px}.tile{width:100%;max-width:430px;min-height:90px}.section h2{font-size:23px}body{background-attachment:scroll}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile{transition:none}}
+</style>
 </head>
 <body>
-<main id="main">
-<img class="logo" src="assets/atari-logo-transparent.png" alt="ATARI SHERWAN logo">
+<div class="topline"></div>
+<header><div class="wrap">
+<div class="identity"><img src="assets/atari-logo-transparent.png" alt="">ATARI SHERWAN</div>
+<nav class="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#firmware">Firmware</a><a href="#information">Information</a></nav>
+</div></header>
+<main class="wrap" id="home">
+<section class="hero">
+<img class="hero-logo" src="assets/atari-logo-transparent.png" alt="ATARI SHERWAN logo">
+<p class="eyebrow">PLAYSTATION 4 • HOST DASHBOARD</p>
 <h1>ATARI SHERWAN</h1>
-<p class="subtitle">PS4 HOST • PREMIUM PLAYSTATION EXPERIENCE</p>
-<h2 class="headline">Select Your Firmware</h2>
-<div class="small" id="connection">Host status: <strong id="host-status">Ready</strong></div>
-<p id="detected" class="small" role="status">Checking console firmware…</p>
-<p class="small">Select a version only after checking your PS4 system software number.</p>
-<nav class="buttons" aria-label="Firmware selection">
-<a class="btn gold" href="#firmware">GoldHEN / Firmware Menu</a>
-<a class="btn" href="900/cache.html" data-fw="9.00">9.00</a>
-<span class="btn unavailable" title="Not configured">5.05 · Coming soon</span>
-<span class="btn unavailable" title="Not configured">6.72 · Coming soon</span>
-<button class="btn restore" id="restore" type="button">Restore Host</button>
-</nav>
-<section class="panel" id="firmware">
-<p>Choose a firmware page already available on this ATARI SHERWAN host.</p>
-<div class="buttons">
-<a class="btn" href="900/cache.html">9.00</a>
-<a class="btn" href="fw10xx-isolated/index.html">10.xx</a>
-<a class="btn" href="css/latest/index.html">11.00</a>
-<a class="btn" href="slopkit/latest/index.html">11.50–13.00</a>
-<a class="btn" href="relapse/goldhen/index.html">13.xx</a>
-<a class="btn" href="afterglow/index.html">14.00</a>
-<a class="btn" href="afterglow-1402/index.html">14.02</a>
-</div>
-<p class="small">Choose the exact firmware for your console. Listed pages are present in this repository but their runtime compatibility is not verified. 5.05 and 6.72 are not configured.</p><p class="small">GamerHack reference archive contains GoldHEN 2.4b19.3 payload files for 5.05 and 6.72. These are not installed on this host, and this archive alone does not verify the latest official release.</p>
-<p class="small">Tip: If an older layout appears, refresh your browser. Offline cached pages may require clearing site data in browser settings.</p>
+<p class="lead">A clean, lightweight PS4 firmware dashboard. Choose only the page that matches your console's system software.</p>
+<div class="status" id="detected" role="status">Checking console firmware…</div>
 </section>
-<section class="panel" id="compatibility">
-<h2 class="headline">GoldHEN Firmware Compatibility</h2>
-<p class="small">Official GoldHEN v2.4b18 release lists these firmware versions. This list does not imply a working host route is installed for every version.</p>
-<div class="buttons">
-<span class="btn unavailable">5.05</span><span class="btn unavailable">6.71</span><span class="btn unavailable">6.72</span>
-<span class="btn unavailable">9.00</span><span class="btn unavailable">9.60</span>
-<span class="btn unavailable">10.00</span><span class="btn unavailable">10.01</span>
-<span class="btn unavailable">10.50</span><span class="btn unavailable">10.70</span><span class="btn unavailable">10.71</span><span class="btn unavailable">11.00</span>
+<section class="section" id="firmware">
+<h2>Select Your Firmware</h2>
+<p class="section-intro">Available host pages are listed below. Their presence does not guarantee compatibility or successful execution on your console.</p>
+<div class="grid">
+<a class="tile featured" href="900/cache.html"><strong>9.00</strong><small>Existing PS4 9.00 host page</small></a>
+<a class="tile" href="fw10xx-isolated/index.html"><strong>10.xx</strong><small>Existing 10.xx host section</small></a>
+<a class="tile" href="css/latest/index.html"><strong>11.00</strong><small>Existing CSS host section</small></a>
+<a class="tile" href="slopkit/latest/index.html"><strong>11.50–13.00</strong><small>Existing SlopKit section; verify exact version</small></a>
+<a class="tile" href="relapse/goldhen/index.html"><strong>13.xx</strong><small>Existing Relapse / GoldHEN section</small></a>
+<a class="tile" href="afterglow/index.html"><strong>14.00</strong><small>Existing Afterglow section; experimental</small></a>
+<a class="tile" href="afterglow-1402/index.html"><strong>14.02</strong><small>Existing Afterglow section; experimental</small></a>
+<div class="tile disabled" aria-label="5.05 not configured"><strong>5.05</strong><small>Host route not configured</small></div>
+<div class="tile disabled" aria-label="6.72 not configured"><strong>6.72</strong><small>Host route not configured</small></div>
 </div>
-<p class="small">Compatibility reference only — use the verified host pages above for navigation. Other system versions require independent compatibility verification.</p>
-<p class="small"><a style="color:#8bc6ff" href="https://github.com/GoldHEN/GoldHEN/releases" target="_blank" rel="noopener">Official GoldHEN releases</a></p>
 </section>
-<p id="notice" class="small" role="status"></p>
-<div class="footer">© ATARI SHERWAN • PS4 HOST</div>
+<section class="section" id="information">
+<div class="panel">
+<h2>Host Information</h2>
+<p class="section-intro">Firmware detection is informational only. Verify your version in PS4 Settings before opening a firmware page.</p>
+<p class="note">The GamerHack reference archive and official GoldHEN release information do not by themselves establish that every system version has a working GoldHEN chain here. This website retains its existing host files unchanged.</p>
+<div class="actions"><button id="restore" type="button">Clear saved host preferences</button></div>
+<p id="notice" class="note" role="status"></p>
+<p class="note"><a href="https://github.com/GoldHEN/GoldHEN/releases" target="_blank" rel="noopener">Official GoldHEN release information</a></p>
+</div>
+</section>
 </main>
+<footer>© ATARI SHERWAN • PS4 HOST • Designed for simple navigation</footer>
 <script>
-(function(){var b=document.getElementById('restore'),n=document.getElementById('notice'),d=document.getElementById('detected');var m=/PlayStation\s*4[\/ ]([0-9]+\.[0-9]+)/i.exec(navigator.userAgent||'');d.textContent=m?'Detected PS4 firmware: '+m[1]+' — verify before continuing':'PS4 firmware not detected; choose your version manually.';document.getElementById('host-status').textContent=window.navigator.onLine===false?'Offline (cached resources may be available)':'Online / page loaded';if(m){var links=document.querySelectorAll('[data-fw]');for(var i=0;i<links.length;i++){if(links[i].getAttribute('data-fw')!==m[1]){links[i].setAttribute('title','This option may not match detected firmware '+m[1]);}else{links[i].setAttribute('aria-current','page');}}}b.addEventListener('click',function(){try{localStorage.removeItem('autoJb');localStorage.removeItem('exploitChain');n.textContent='Saved host preferences cleared. Browser cache and offline files were not removed.'}catch(e){n.textContent='Could not clear saved preferences. Please use browser settings.'}})})();
+(function(){
+var d=document.getElementById('detected'),b=document.getElementById('restore'),n=document.getElementById('notice');
+var m=/PlayStation\s*4[\/ ]([0-9]+)\.([0-9]+)/i.exec(navigator.userAgent||'');
+d.textContent=m?'Detected PS4 firmware: '+m[1]+'.'+m[2]+' — verify in Settings':'Firmware not detected — select your version manually';
+b.onclick=function(){try{localStorage.removeItem('autoJb');localStorage.removeItem('exploitChain');n.textContent='Saved host preferences cleared. Browser offline cache was not removed.'}catch(e){n.textContent='Unable to clear preferences; use browser site settings.'}};
+})();
 </script>
 </body></html>
